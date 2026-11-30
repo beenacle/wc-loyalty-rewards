@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.1.5
+- Fixed: the plugin's **View details → Changelog** under Dashboard → Updates now shows release notes cleanly: a bullet that wraps over several lines stays one bullet instead of breaking at every line end, and GitHub's auto-generated "What's Changed" / "Full Changelog" footer is no longer appended to releases or shown there.
+
 ## 1.1.3
 Refund accounting, redemption safety, packaging, and block-checkout fixes.
 - Fixed: **Auto-update was silently disabled in released builds.** The GitHub update checker requires `vendor/`, but the release workflow never ran `composer install`, so distributed ZIPs shipped without it. CI now installs production dependencies (and a committed `composer.lock` pins them) before packaging.
