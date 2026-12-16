@@ -21,6 +21,7 @@ $wpdb->query( "DROP TABLE IF EXISTS {$wpdb->prefix}wclr_referrals" ); // phpcs:i
 $wpdb->query( "DROP TABLE IF EXISTS {$wpdb->prefix}wclr_tiers" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 
 delete_option( 'wclr_settings' );
+delete_option( 'woocommerce_wclr_points_added_settings' );
 
 // Batch delete user meta for better performance.
 $meta_keys = [

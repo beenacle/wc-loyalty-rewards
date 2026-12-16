@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.0
+- New: **"Points added" customer email.** When staff add points on a customer's user profile, the customer can be told by email: how many points, what they are worth, the reason and the new balance. Turn it on and edit its subject, heading and text under **WooCommerce → Settings → Emails → Points added**; it is off by default.
+- New: **"Email the customer about these points"** tick box next to Adjust Points (ticked by default when the email is on), so points can still be added quietly. Deductions, automatic points and CSV imports never send the email.
+
 ## 1.1.5
 - Fixed: the plugin's **View details → Changelog** under Dashboard → Updates now shows release notes cleanly: a bullet that wraps over several lines stays one bullet instead of breaking at every line end, and GitHub's auto-generated "What's Changed" / "Full Changelog" footer is no longer appended to releases or shown there.
 

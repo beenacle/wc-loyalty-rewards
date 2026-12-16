@@ -7,6 +7,7 @@ use WCLR\Frontend\Frontend_Service;
 use WCLR\Services\Analytics_Service;
 use WCLR\Services\Cron_Service;
 use WCLR\Services\Earning_Rules_Manager;
+use WCLR\Services\Email_Service;
 use WCLR\Services\Points_Service;
 use WCLR\Services\Redemption_Service;
 use WCLR\Services\Referral_Service;
@@ -56,9 +57,10 @@ class Plugin {
         $redemption       = new Redemption_Service( $points_service, $tier_service );
         $earning_manager  = new Earning_Rules_Manager( $points_service, $tier_service, $referral_service );
         $analytics        = new Analytics_Service();
+        $emails           = new Email_Service();
 
         return [
-            new Admin_Service( $points_service, $tier_service, $referral_service, $analytics ),
+            new Admin_Service( $points_service, $tier_service, $referral_service, $analytics, $emails ),
             new Frontend_Service( $points_service, $tier_service, $referral_service ),
             $points_service,
             $tier_service,
@@ -66,6 +68,7 @@ class Plugin {
             $redemption,
             $earning_manager,
             $analytics,
+            $emails,
             new Cron_Service( $points_service ),
         ];
     }
