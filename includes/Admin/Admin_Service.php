@@ -4,6 +4,7 @@ namespace WCLR\Admin;
 
 use WCLR\Helpers\Settings_Cache;
 use WCLR\Services\Analytics_Service;
+use WCLR\Services\Email_Service;
 use WCLR\Services\Points_Service;
 use WCLR\Services\Referral_Service;
 use WCLR\Services\Tier_Service;
@@ -19,12 +20,14 @@ class Admin_Service {
     private Tier_Service $tiers;
     private Referral_Service $referrals;
     private ?Analytics_Service $analytics;
+    private Email_Service $emails;
 
-    public function __construct( Points_Service $points, Tier_Service $tiers, Referral_Service $referrals, ?Analytics_Service $analytics = null ) {
+    public function __construct( Points_Service $points, Tier_Service $tiers, Referral_Service $referrals, ?Analytics_Service $analytics = null, ?Email_Service $emails = null ) {
         $this->points    = $points;
         $this->tiers     = $tiers;
         $this->referrals = $referrals;
         $this->analytics = $analytics;
+        $this->emails    = $emails ?? new Email_Service();
     }
 
     public function register(): void {
@@ -1712,6 +1715,20 @@ class Admin_Service {
                         <input type="number" name="wclr_adjust_points" id="wclr_adjust_points" value="0" step="1" />
                         <input type="text" name="wclr_adjust_reason" placeholder="<?php esc_attr_e( 'Reason', 'wc-loyalty-rewards' ); ?>" />
                         <?php wp_nonce_field( 'wclr_adjust_points_action', 'wclr_adjust_points_nonce' ); ?>
+                        <?php if ( $this->emails->is_points_added_enabled() ) : ?>
+                            <p>
+                                <label for="wclr_adjust_notify">
+                                    <input type="checkbox" name="wclr_adjust_notify" id="wclr_adjust_notify" value="1" checked="checked" />
+                                    <?php esc_html_e( 'Email the customer about these points', 'wc-loyalty-rewards' ); ?>
+                                </label>
+                            </p>
+                            <p class="description"><?php esc_html_e( 'The customer sees the reason in the email. Deducting points never sends one.', 'wc-loyalty-rewards' ); ?></p>
+                        <?php else : ?>
+                            <p class="description">
+                                <?php esc_html_e( 'The customer is not emailed about this change.', 'wc-loyalty-rewards' ); ?>
+                                <a href="<?php echo esc_url( $this->emails->get_points_added_settings_url() ); ?>"><?php esc_html_e( 'Turn on the "Points added" email', 'wc-loyalty-rewards' ); ?></a>
+                            </p>
+                        <?php endif; ?>
                     </td>
                 </tr>
             <?php endif; ?>
@@ -1738,6 +1755,10 @@ class Admin_Service {
             return;
         }
         $this->points->adjust_points( $user_id, $amount, $reason, get_current_user_id() );
+
+        if ( $amount > 0 && ! empty( $_POST['wclr_adjust_notify'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing
+            $this->emails->send_points_added( $user_id, $amount, $this->points->get_user_balance( $user_id )->balance, $reason );
+        }
     }
 
     /**

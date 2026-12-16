@@ -46,7 +46,10 @@ Reusable loyalty and rewards plugin for WooCommerce. Fully OOP, namespaced, PHP 
 ## Admin Tools
 - Points Ledger: view latest entries; import/export CSV; **Recalculate Lifetime Points** button rebuilds `_wclr_lifetime_points` from positive `earn` ledger rows.
 - Users list column: shows balance and tier; sortable.
-- User profile section: view balance/lifetime/tier, recent ledger, manual adjustments.
+- User profile section: view balance/lifetime/tier, recent ledger, manual adjustments, with an optional email to the customer.
+
+## Emails
+- **Points added** (WooCommerce → Settings → Emails, off by default): sent when staff add points on a user profile with "Email the customer about these points" ticked. Placeholders: `{first_name}`, `{points}`, `{points_value}`, `{balance}`. Templates: `templates/emails/points-added.php` and `templates/emails/plain/points-added.php`, overridable from `yourtheme/woocommerce/emails/`.
 
 ## Hooks (examples)
 - Actions: `wc_loyalty_rewards_before_earn_points`, `wc_loyalty_rewards_after_earn_points`, `wc_loyalty_rewards_before_redeem_points`, `wc_loyalty_rewards_after_redeem_points`, `wc_loyalty_rewards_user_tier_changed`, `wc_loyalty_rewards_after_admin_adjustment`.
